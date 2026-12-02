@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Study Diary</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -16,9 +15,7 @@
   --brown: #493B32;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -27,58 +24,61 @@ body {
   font-family: Arial, sans-serif;
 }
 
-h1, h2, h3 {
-  font-family: Georgia, serif;
+h1,h2,h3 {
+  font-family: Georgia,serif;
   font-weight: normal;
 }
 
 header {
   text-align: center;
-  padding: 35px 20px;
+  padding: 30px 15px;
 }
 
 header h1 {
   font-size: 34px;
-  margin-bottom: 10px;
+  margin: 10px;
 }
 
 .subtitle {
   color: var(--mocha);
-  font-size: 13px;
-  letter-spacing: 1px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
 }
 
 .card {
-  background: #FFFFFF;
+  background: white;
   border: 1px solid var(--beige);
   border-radius: 20px;
-  padding: 24px;
+  padding: 22px;
   margin: 16px auto;
-  width: 90%;
-  max-width: 450px;
-  box-shadow: 0 5px 20px #493b320a;
+  width: 92%;
+  max-width: 650px;
 }
 
-input {
+input,select,textarea {
   width: 100%;
-  padding: 15px;
-  margin: 8px 0;
+  padding: 13px;
+  margin: 7px 0 12px;
   border: 1px solid var(--taupe);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--cream);
   color: var(--brown);
   font-size: 16px;
 }
 
+label {
+  font-size: 13px;
+}
+
 button {
   width: 100%;
-  padding: 14px;
-  margin: 8px 0;
+  padding: 13px;
+  margin: 6px 0;
   border: none;
   border-radius: 12px;
   background: var(--mocha);
   color: white;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -88,22 +88,7 @@ button {
 }
 
 .hidden {
-  display: none;
-}
-
-.message {
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.quote {
-  text-align: center;
-  font-family: Georgia, serif;
-  font-style: italic;
-  line-height: 1.7;
-  padding: 25px;
-  color: var(--mocha);
+  display: none !important;
 }
 
 .grid {
@@ -114,10 +99,10 @@ button {
 
 .tile {
   background: var(--beige);
-  padding: 20px 10px;
+  color: var(--brown);
+  padding: 22px 8px;
   border-radius: 15px;
   text-align: center;
-  font-size: 14px;
 }
 
 .icon {
@@ -126,11 +111,73 @@ button {
   margin-bottom: 10px;
 }
 
+.item {
+  background: var(--cream);
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.item h3 {
+  margin: 0 0 8px;
+}
+
+.item p {
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.completed {
+  opacity: 0.65;
+}
+
+.completed h3 {
+  text-decoration: line-through;
+}
+
+.message {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.progress {
+  background: var(--beige);
+  height: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress div {
+  background: var(--mocha);
+  height: 100%;
+  width: 0%;
+  transition: width .3s;
+}
+
+.quote {
+  text-align: center;
+  font-family: Georgia,serif;
+  font-style: italic;
+  padding: 25px;
+  color: var(--mocha);
+}
+
 footer {
   text-align: center;
   padding: 25px;
-  color: var(--mocha);
   font-size: 12px;
+  color: var(--mocha);
 }
 </style>
 </head>
@@ -146,16 +193,15 @@ footer {
 </header>
 
 <section id="auth" class="card">
-
   <h2>Welcome to your space.</h2>
-  <p>A little corner for your goals, plans,
-  and academic journey.</p>
+  <p>A little corner for your academic journey.</p>
 
   <input id="email" type="email"
-  placeholder="Email address" autocomplete="email">
+    placeholder="Email address"
+    autocomplete="email">
 
   <input id="password" type="password"
-  placeholder="Password">
+    placeholder="Password">
 
   <button onclick="login()">Sign In</button>
 
@@ -163,9 +209,7 @@ footer {
     Create an Account
   </button>
 
-  <p id="message" class="message"
-  aria-live="polite"></p>
-
+  <p id="message" class="message" aria-live="polite"></p>
 </section>
 
 <section id="dashboard" class="hidden">
@@ -176,56 +220,159 @@ footer {
     <p id="account"></p>
   </div>
 
-  <div class="card">
+  <div id="home" class="card">
     <h2>Your Academic Space</h2>
 
     <div class="grid">
 
-      <div class="tile">
+      <button class="tile" onclick="openPage('schedule')">
         <span class="icon">📅</span>
         Class Schedule
-      </div>
+      </button>
 
-      <div class="tile">
+      <button class="tile" onclick="openPage('todo')">
         <span class="icon">☑️</span>
         To-Do List
-      </div>
+      </button>
 
-      <div class="tile">
+      <button class="tile" disabled>
         <span class="icon">🗓️</span>
-        Calendar
-      </div>
+        Calendar · Soon
+      </button>
 
-      <div class="tile">
+      <button class="tile" disabled>
         <span class="icon">📊</span>
-        Grade Tracker
-      </div>
+        Grade Tracker · Soon
+      </button>
 
-      <div class="tile">
+      <button class="tile" disabled>
         <span class="icon">🩺</span>
-        PNSA Organizer
-      </div>
+        PNSA Organizer · Soon
+      </button>
 
-      <div class="tile">
+      <button class="tile" disabled>
         <span class="icon">⏳</span>
-        Focus Timer
-      </div>
+        Focus Timer · Soon
+      </button>
 
-      <div class="tile">
+      <button class="tile" disabled>
         <span class="icon">📖</span>
-        Personal Diary
-      </div>
+        Personal Diary · Soon
+      </button>
 
-      <div class="tile">
+      <button class="tile" disabled>
         <span class="icon">⚙️</span>
-        Settings
-      </div>
+        Settings · Soon
+      </button>
 
     </div>
+  </div>
 
-    <p class="message">
-      Planner features are coming in the next update.
-    </p>
+  <div id="schedule" class="card hidden">
+
+    <button class="secondary" onclick="openPage('home')">
+      ← Back to Dashboard
+    </button>
+
+    <h2>Class Schedule</h2>
+
+    <form id="classForm">
+
+      <label>Subject</label>
+      <input id="subject" required
+        placeholder="Anatomy and Physiology">
+
+      <label>Instructor</label>
+      <input id="instructor" placeholder="Instructor's name">
+
+      <label>Room</label>
+      <input id="room" placeholder="Room number">
+
+      <label>Day</label>
+      <select id="day">
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+      </select>
+
+      <label>Start Time</label>
+      <input id="start" type="time" required>
+
+      <label>End Time</label>
+      <input id="end" type="time" required>
+
+      <label>Class Color</label>
+      <input id="color" type="color" value="#C5B5A5">
+
+      <button id="classSave" type="submit">Save Class</button>
+
+      <button type="button" class="secondary"
+        onclick="resetClass()">Clear Form</button>
+
+    </form>
+
+    <p id="classMessage" class="message" aria-live="polite"></p>
+
+    <h2>My Classes</h2>
+    <div id="classList"></div>
+
+  </div>
+
+  <div id="todo" class="card hidden">
+
+    <button class="secondary" onclick="openPage('home')">
+      ← Back to Dashboard
+    </button>
+
+    <h2>My To-Do List</h2>
+
+    <p id="progressText">Loading tasks...</p>
+
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+
+    <br>
+
+    <form id="taskForm">
+
+      <label>Task Name</label>
+      <input id="taskTitle" required
+        placeholder="Review Anatomy">
+
+      <label>Subject</label>
+      <input id="taskSubject"
+        placeholder="Subject name">
+
+      <label>Description</label>
+      <textarea id="description"
+        placeholder="Additional details"></textarea>
+
+      <label>Due Date</label>
+      <input id="dueDate" type="date">
+
+      <label>Priority</label>
+      <select id="priority">
+        <option value="Low">Low</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <button id="taskSave" type="submit">Save Task</button>
+
+      <button type="button" class="secondary"
+        onclick="resetTask()">Clear Form</button>
+
+    </form>
+
+    <p id="taskMessage" class="message" aria-live="polite"></p>
+
+    <h2>My Tasks</h2>
+    <div id="taskList"></div>
 
   </div>
 
@@ -240,9 +387,7 @@ footer {
   "Small steps every day lead to beautiful things."
 </div>
 
-<footer>
-  The Study Diary © 2026
-</footer>
+<footer>The Study Diary © 2026</footer>
 
 <script>
 
@@ -251,14 +396,19 @@ const db = window.supabase.createClient(
   "sb_publishable_gaQARUaOVCKKK5nbkeiIfw_-M5fqtbG"
 );
 
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let editingClass = null;
+let editingTask = null;
+
 function message(text) {
-  document.getElementById("message").textContent = text;
+  $("message").textContent = text;
 }
 
 async function signup() {
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
   if (!email || password.length < 8) {
     message("Enter your email and a password of at least 8 characters.");
@@ -267,86 +417,400 @@ async function signup() {
 
   message("Creating your account...");
 
-  try {
-    const { data, error } = await db.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: window.location.origin + window.location.pathname
-      }
-    });
-
-    if (error) {
-      message(error.message);
-    } else if (data.session) {
-      showDashboard(data.session.user);
-    } else {
-      message("Check your email for the confirmation link.");
+  const {data,error} = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: location.origin + location.pathname
     }
-  } catch {
-    message("Connection failed. Please try again.");
+  });
+
+  if (error) {
+    message(error.message);
+  } else if (data.session) {
+    showDashboard(data.session.user);
+  } else {
+    message("Check your email for confirmation.");
   }
 }
 
 async function login() {
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
   message("Signing in...");
 
-  try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
+  const {data,error} = await db.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
 
-    if (error) {
-      message(error.message);
-    } else {
-      showDashboard(data.user);
-    }
-  } catch {
-    message("Connection failed. Please try again.");
+  if (error) {
+    message(error.message);
+  } else {
+    showDashboard(data.user);
   }
 }
 
 function showDashboard(user) {
+  currentUser = user;
 
-  document.getElementById("auth").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
+  $("auth").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
 
-  document.getElementById("password").value = "";
+  $("password").value = "";
+  $("account").textContent = user.email;
 
-  document.getElementById("account").textContent = user.email;
-
-  document.getElementById("today").textContent =
-    new Date().toLocaleDateString("en-PH", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      year: "numeric"
+  $("today").textContent =
+    new Date().toLocaleDateString("en-PH",{
+      weekday:"long",
+      month:"long",
+      day:"numeric",
+      year:"numeric"
     });
 }
 
 function showLogin() {
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("auth").classList.remove("hidden");
+  currentUser = null;
+  resetClass();
+  resetTask();
+  $("classList").replaceChildren();
+  $("taskList").replaceChildren();
+  $("dashboard").classList.add("hidden");
+  $("auth").classList.remove("hidden");
 }
 
 async function logout() {
-  const { error } = await db.auth.signOut();
+  const {error} = await db.auth.signOut();
 
   if (error) {
-    document.getElementById("logoutMessage").textContent =
-      error.message;
+    $("logoutMessage").textContent = error.message;
   } else {
     showLogin();
+    openPage("home");
     message("You have signed out.");
   }
 }
 
-db.auth.onAuthStateChange((event, session) => {
+function openPage(page) {
+  ["home","schedule","todo"].forEach(id => {
+    $(id).classList.add("hidden");
+  });
+
+  $(page).classList.remove("hidden");
+
+  if (page === "schedule" && currentUser) loadClasses();
+  if (page === "todo" && currentUser) loadTasks();
+
+  window.scrollTo(0,0);
+}
+
+function makeElement(tag,text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  return element;
+}
+
+function actionButton(text,action) {
+  const button = makeElement("button",text);
+  button.className = "secondary";
+  button.onclick = action;
+  return button;
+}
+
+function formatTime(time) {
+  if (!time) return "";
+  const [h,m] = time.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2,"0")} ${h >= 12 ? "PM" : "AM"}`;
+}
+
+function resetClass() {
+  editingClass = null;
+  $("classForm").reset();
+  $("classSave").textContent = "Save Class";
+}
+
+$("classForm").onsubmit = async event => {
+  event.preventDefault();
+
+  if (!currentUser) return;
+
+  if ($("end").value <= $("start").value) {
+    $("classMessage").textContent =
+      "End time must be later than start time.";
+    return;
+  }
+
+  const record = {
+    user_id: currentUser.id,
+    subject: $("subject").value.trim(),
+    instructor: $("instructor").value.trim(),
+    room: $("room").value.trim(),
+    day: $("day").value,
+    start_time: $("start").value,
+    end_time: $("end").value,
+    color: $("color").value
+  };
+
+  const {error} = editingClass
+    ? await db.from("class_schedules")
+        .update(record)
+        .eq("id",editingClass)
+        .eq("user_id",currentUser.id)
+    : await db.from("class_schedules").insert(record);
+
+  if (error) {
+    $("classMessage").textContent = error.message;
+    return;
+  }
+
+  $("classMessage").textContent = "Class saved!";
+  resetClass();
+  loadClasses();
+};
+
+async function loadClasses() {
+  if (!currentUser) return;
+
+  const userId = currentUser.id;
+
+  const {data,error} = await db
+    .from("class_schedules")
+    .select("*")
+    .eq("user_id",userId);
+
+  if (currentUser?.id !== userId) return;
+
+  if (error) {
+    $("classMessage").textContent = error.message;
+    return;
+  }
+
+  const list = $("classList");
+  list.replaceChildren();
+
+  const days = [
+    "Monday","Tuesday","Wednesday",
+    "Thursday","Friday","Saturday","Sunday"
+  ];
+
+  data.sort((a,b) =>
+    days.indexOf(a.day)-days.indexOf(b.day) ||
+    a.start_time.localeCompare(b.start_time)
+  );
+
+  if (!data.length) {
+    list.textContent = "No classes yet. Add your first class!";
+  }
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "item";
+
+    card.style.borderLeft =
+      "6px solid " + (/^#[0-9a-f]{6}$/i.test(item.color)
+        ? item.color : "#C5B5A5");
+
+    card.append(
+      makeElement("h3",item.subject),
+      makeElement("p",item.day + " • " +
+        formatTime(item.start_time) + " – " +
+        formatTime(item.end_time)),
+      makeElement("p",
+        (item.instructor || "") + " | " + (item.room || ""))
+    );
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    actions.append(
+      actionButton("Edit",() => editClass(item)),
+      actionButton("Delete",() => deleteClass(item.id))
+    );
+
+    card.append(actions);
+    list.append(card);
+  });
+}
+
+function editClass(item) {
+  editingClass = item.id;
+  $("subject").value = item.subject;
+  $("instructor").value = item.instructor || "";
+  $("room").value = item.room || "";
+  $("day").value = item.day;
+  $("start").value = item.start_time.slice(0,5);
+  $("end").value = item.end_time.slice(0,5);
+  $("color").value = item.color || "#C5B5A5";
+  $("classSave").textContent = "Update Class";
+  $("classForm").scrollIntoView({behavior:"smooth"});
+}
+
+async function deleteClass(id) {
+  if (!currentUser || !confirm("Delete this class?")) return;
+
+  const {error} = await db
+    .from("class_schedules")
+    .delete()
+    .eq("id",id)
+    .eq("user_id",currentUser.id);
+
+  if (error) {
+    $("classMessage").textContent = error.message;
+  } else {
+    if (editingClass === id) resetClass();
+    loadClasses();
+  }
+}
+
+function resetTask() {
+  editingTask = null;
+  $("taskForm").reset();
+  $("taskSave").textContent = "Save Task";
+}
+
+$("taskForm").onsubmit = async event => {
+  event.preventDefault();
+
+  if (!currentUser) return;
+
+  const record = {
+    user_id: currentUser.id,
+    title: $("taskTitle").value.trim(),
+    subject: $("taskSubject").value.trim(),
+    description: $("description").value.trim(),
+    due_date: $("dueDate").value || null,
+    priority: $("priority").value
+  };
+
+  const {error} = editingTask
+    ? await db.from("tasks")
+        .update(record)
+        .eq("id",editingTask)
+        .eq("user_id",currentUser.id)
+    : await db.from("tasks")
+        .insert({...record,completed:false});
+
+  if (error) {
+    $("taskMessage").textContent = error.message;
+    return;
+  }
+
+  $("taskMessage").textContent = "Task saved!";
+  resetTask();
+  loadTasks();
+};
+
+async function loadTasks() {
+  if (!currentUser) return;
+
+  const userId = currentUser.id;
+
+  const {data,error} = await db
+    .from("tasks")
+    .select("*")
+    .eq("user_id",userId)
+    .order("completed",{ascending:true})
+    .order("due_date",{ascending:true,nullsFirst:false});
+
+  if (currentUser?.id !== userId) return;
+
+  if (error) {
+    $("taskMessage").textContent = error.message;
+    return;
+  }
+
+  const list = $("taskList");
+  list.replaceChildren();
+
+  const done = data.filter(task => task.completed).length;
+
+  $("progressText").textContent =
+    `${done} of ${data.length} tasks completed`;
+
+  $("progressBar").style.width =
+    (data.length ? done/data.length*100 : 0) + "%";
+
+  if (!data.length) {
+    list.textContent = "No tasks yet. Add your first task!";
+  }
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+
+    card.className =
+      "item" + (item.completed ? " completed" : "");
+
+    card.append(
+      makeElement("h3",item.title),
+      makeElement("p",item.subject || "General"),
+      makeElement("p",item.description || ""),
+      makeElement("p","Due: " + (item.due_date || "No deadline")),
+      makeElement("p","Priority: " + item.priority)
+    );
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    actions.append(
+      actionButton(
+        item.completed ? "Undo" : "Done",
+        () => toggleTask(item)
+      ),
+      actionButton("Edit",() => editTask(item)),
+      actionButton("Delete",() => deleteTask(item.id))
+    );
+
+    card.append(actions);
+    list.append(card);
+  });
+}
+
+function editTask(item) {
+  editingTask = item.id;
+
+  $("taskTitle").value = item.title;
+  $("taskSubject").value = item.subject || "";
+  $("description").value = item.description || "";
+  $("dueDate").value = item.due_date || "";
+  $("priority").value = item.priority || "Medium";
+
+  $("taskSave").textContent = "Update Task";
+
+  $("taskForm").scrollIntoView({behavior:"smooth"});
+}
+
+async function toggleTask(item) {
+  if (!currentUser) return;
+
+  const {error} = await db
+    .from("tasks")
+    .update({completed:!item.completed})
+    .eq("id",item.id)
+    .eq("user_id",currentUser.id);
+
+  if (error) {
+    $("taskMessage").textContent = error.message;
+  } else {
+    loadTasks();
+  }
+}
+
+async function deleteTask(id) {
+  if (!currentUser || !confirm("Delete this task?")) return;
+
+  const {error} = await db
+    .from("tasks")
+    .delete()
+    .eq("id",id)
+    .eq("user_id",currentUser.id);
+
+  if (error) {
+    $("taskMessage").textContent = error.message;
+  } else {
+    if (editingTask === id) resetTask();
+    loadTasks();
+  }
+}
+
+db.auth.onAuthStateChange((event,session) => {
   if (session) {
     showDashboard(session.user);
   } else {
@@ -357,4 +821,4 @@ db.auth.onAuthStateChange((event, session) => {
 </script>
 
 </body>
-  </html>
+        </html>
